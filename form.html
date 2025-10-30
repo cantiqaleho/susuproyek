@@ -2,10 +2,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Checkout Form</title>
+  <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>Checkout</title>
+ <link
+   href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap"
+   rel="stylesheet"
+ />
+ <link
+   href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+   rel="stylesheet"
+   crossorigin="anonymous"
+ />
+ 
+ 
   <style>
+     body {
+  margin: 0;
+  font-family: "Lexend", sans-serif;
+  background: white;
+  padding: 20px 0;
+}
+ header,
+ nav {
+   background: #fff;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+   padding: 15px 40px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 30px;
+   position: sticky;
+   top: 0;
+   z-index: 100;
+ }
+ nav img {
+   height: 50px;
+   cursor: pointer;
+ }
+ nav ul.nav-pills {
+   gap: 15px;
+   display: flex;
+   align-items: center;
+   list-style: none;
+   padding-left: 0;
+   margin-bottom: 0;
+ }
+ nav ul.nav-pills li {
+   margin: 0;
+ }
+ nav ul.nav-pills a.nav-link {
+   font-weight: 600;
+   color: #333;
+   transition: color 0.3s ease;
+ }
+ nav ul.nav-pills a.nav-link:hover,
+ nav ul.nav-pills a.nav-link.active {
+   color: #4caf50;
+ }
     body { font-family: Arial, sans-serif; background:#f9f9f9; margin:0; padding:20px; }
     .checkout-container { max-width:1000px; margin:auto; display:flex; gap:20px; }
     .checkout-form { flex:2; background:#fff; padding:22px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
@@ -19,10 +73,30 @@
   </style>
 </head>
 <body>
-
-  <h1 style="text-align:center">Checkout</h1>
+<nav id="navbar-example2" class="navbar bg-body-tertiary px-3 mb-1">
+  <img src="assets/logo.jpg" alt="" height="50px">
+  <ul class="nav nav-pills">
+        <li class="nav-item">
+      <a class="nav-link" href="index.html">Home</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="index.html #scrollspyHeading3 ">Products</a>
+    </li>
+        <li class="nav-item">
+      <a class="nav-link" href="index.html #scrollspyHeading2">Browse</a>
+    </li>
+    <li>
+      <a class="nav-link" href="signup.html">Sign up</a>
+    </li>
+    <li>
+      <a class="nav-link" href="login.html">Log in</a>
+    </li>
+  </ul>
+</nav>
+<br>
+  <h1 style="text-align:center">Checkout</h1><br>
   <div class="checkout-container">
-    <form class="checkout-form" action="proses_signup.php" method="POST" id="checkoutForm">
+    <form class="checkout-form" action="proses_form.php" method="POST" id="checkoutForm">
       <label for="nama">Full name</label>
       <input type="text" id="nama" name="nama" required>
 
@@ -56,6 +130,10 @@
     </aside>
   </div>
 
+<br>
+  <footer style="background-color: #f2f2f2; text-align: center; padding: 20px 0; font-family: Arial, sans-serif; color: #555;">
+  <br><p>&copy; 2025 Larizzz. All rights reserved.</p>
+  </footer>
 <script>
   const CART_KEY = 'milkCart';
   const orderContainer = document.getElementById('orderContainer');
