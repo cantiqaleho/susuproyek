@@ -1,496 +1,359 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Larizzz</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    crossorigin="anonymous"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
   <style>
+    :root { --nav-h: 64px; }
+
     body {
       margin: 0;
       font-family: "Lexend", sans-serif;
       background: white;
       padding: 20px 0;
-    }
-    header,
-    nav {
-      background: #fff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      padding: 15px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 30px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    nav img {
-      height: 50px;
-      cursor: pointer;
-    }
-    nav ul.nav-pills {
-      gap: 15px;
-      display: flex;
-      align-items: center;
-      list-style: none;
-      padding-left: 0;
-      margin-bottom: 0;
-    }
-    nav ul.nav-pills li {
-      margin: 0;
-    }
-    nav ul.nav-pills a.nav-link {
-      font-weight: 600;
-      color: #333;
-      transition: color 0.3s ease;
-    }
-    nav ul.nav-pills a.nav-link:hover,
-    nav ul.nav-pills a.nav-link.active {
-      color: #4caf50;
+      color: #222;
     }
 
-    .about-section {
-      max-width: 850px;
-      background: #fff;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      margin: 0 auto 50px auto;
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: var(--nav-h);
+      min-width: 360px;
+      max-width: calc(100% - 32px);
       display: flex;
-      gap: 40px;
-      padding: 30px;
-      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      gap: 8px;
+      padding: 6px 12px;
+      z-index: 1200;
+      transition: transform .18s ease, box-shadow .18s;
+    }
+    .topbar.scrolled {
+      transform: translateX(-50%) translateY(-4px) scale(.995);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .nav-icons { display:flex; gap:10px; align-items:center; }
+    .nav-btn {
+      width: 48px; height: 48px; border-radius:10px; display:inline-flex;
+      align-items:center; justify-content:center; color:#4b4b4b; background:transparent;
+      border:none; cursor:pointer; transition: background .18s, color .18s, transform .12s;
+    }
+    .nav-btn:hover { background: rgba(79, 162, 101, 0.08); transform: translateY(-2px); }
+    .nav-btn svg { width:22px; height:22px; display:block; }
+    .nav-btn.active { background:#eaf7ed; color:#312f9d; box-shadow:0 4px 12px rgba(47,157,88,0.12); }
+
+    .content-wrapper { padding-top: calc(var(--nav-h) + 28px); }
+
+    .hero {
+      width: 100%;
+      min-height: 60vh;
+      display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .about-section img {
-      max-width: 500px;
-      width: 100%;
-      border-radius: 8px;
-      object-fit: cover;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    }
-    .about-section .text {
-      max-width: 200px;
-      color: #222;
-    }
-    .about-section .text h2 {
-      font-weight: 20000;
-      margin-bottom: 15px;
-      font-size: 2.5rem;
-    }
-    .about-section .text h4 {
-      font-weight: 400;
-      font-size: 15px;
-      line-height: 1.4;
-      color: #555;
-    }
-
-    /* Highlights Section */
-    .highlights {
-      max-width: 1200px;
-      margin: 0 auto 60px auto;
-      padding: 0 20px;
-    }
-    .highlights h1 {
-      text-align: center;
-      font-weight: 500;
-      font-size: 2.75rem;
-      margin-bottom: 40px;
-      color: #222;
-    }
-    .highlight-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 25px;
-    }
-    .highlight {
-      background: #fff;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: transform 0.3s ease;
-    }
-    .highlight:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-    .highlight h4 {
-      font-weight: 200;
-      margin-bottom: 15px;
-      font-size: 1.4rem;
-      color: #2f9d58;
-    }
-    .highlight img {
-      border-radius: 10px;
-      width: 180px;
-      height: 180px;
-      object-fit: cover;
-      margin-bottom: 15px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-    .highlight h5 {
-      font-weight: 400;
-      font-size: 0.95rem;
-      color: #444;
-      line-height: 1.4;
-    }
-
-    /* Products Section */
-    .container.products-container {
-      max-width: 1200px;
-      margin: 0 auto 60px auto;
-      padding: 0 20px;
-    }
-    .products-container h1 {
-      text-align: center;
-      margin-bottom: 40px;
-      font-weight: 2000;
-      font-size: 2.5rem;
-      color: #222;
-    }
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 25px;
-    }
-    .product-card {
-      background: #fff;
-      padding: 15px 15px 25px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: box-shadow 0.3s ease;
-    }
-    .product-card:hover {
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-    }
-    .product-card img {
-      width: 100%;
-      height: 250px;
-      object-fit: contain;
-      border-radius: 10px;
-      margin-bottom: 15px;
-    }
-    .product-card h3 {
-      font-weight: 700;
-      margin: 5px 0;
-      color: #2f9d58;
-      font-size: 1.25rem;
-    }
-    .product-card p {
-      color: #666;
-      font-size: 0.9rem;
-      margin: 0 0 10px 0;
-    }
-    .product-card .price {
-      font-weight: 700;
-      color: #333;
-      margin-bottom: 12px;
-    }
-    .product-card input[type="number"] {
-      width: 60px;
-      padding: 6px 8px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      text-align: center;
-      font-weight: 6\200;
-      margin-bottom: 10px;
-    }
-    .product-card button {
-      background: #2f9d58;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 8px;
+      position: relative;
       color: #fff;
-      font-weight: 700;
-      cursor: pointer;
+      box-sizing: border-box;
+      margin-bottom: 36px;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1654189614606-a8065820832a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2070");
+      background-size: cover;
+      background-position: center center;
+      filter: contrast(1.02) saturate(1.05);
+      z-index: 0;
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.55) 100%);
+      z-index: 1;
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      padding: 48px 24px;
+      text-align: left;
       width: 100%;
-      transition: background 0.3s ease;
+      display: flex;
+      gap: 24px;
+      align-items: center;
     }
-    .product-card button:hover {
-      background: #248142;
+    .hero__text { max-width: 720px; }
+    .hero h1 {
+      margin: 0 0 12px 0;
+      font-size: clamp(1.8rem, 4.5vw, 3.25rem);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
     }
+    .hero p.lead {
+      margin: 0 0 18px 0;
+      color: rgba(255,255,255,0.92);
+      font-size: clamp(1rem, 2.2vw, 1.125rem);
+      max-width: 56ch;
+    }
+    .hero .cta { display:flex; gap:12px; align-items:center; }
+    .btn-cta { background: #33358a; color: #fff; border: none; padding: 12px 18px; border-radius: 10px; font-weight:700; cursor:pointer; }
+    .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight:700; }
 
-    /* Cart Sidebar */
-    .cart-sidebar {
+    /* profile menu */
+    .profile-menu {
       position: fixed;
-      top: 0;
-      right: -400px;
-      width: 360px;
-      height: 100vh;
+      top: calc(var(--nav-h) + 20px);
+      right: 18px;
+      min-width: 160px;
       background: #fff;
-      box-shadow: -3px 0 20px rgba(0, 0, 0, 0.15);
-      transition: right 0.28s ease;
-      padding: 20px;
-      overflow-y: auto;
-      z-index: 1050;
-      display: flex;
-      flex-direction: column;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      padding: 8px;
+      z-index: 1300;
+      display: none;
     }
-    .cart-sidebar.open {
-      right: 0;
+    .profile-menu.show { display: block; }
+    .profile-menu .pm-item {
+      padding: 8px 10px;
+      font-weight:600;
+      color:#333;
+      cursor:pointer;
+      border-radius:6px;
     }
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-    .cart-header h2 {
-      font-weight: 700;
-      font-size: 1.5rem;
-      color: #2f9d58;
-    }
-    .close-btn {
-      background: #ef5350;
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.3s ease;
-    }
-    .close-btn:hover {
-      background: #d43c3c;
-    }
-    #cartItemsContainer {
-      flex-grow: 1;
-      overflow-y: auto;
-    }
-    .empty {
-      color: #888;
-      text-align: center;
-      padding: 20px 0;
-      font-style: italic;
-    }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px dashed #eee;
-      font-size: 0.95rem;
-    }
-    .cart-item > div:first-child {
-      flex: 1;
-    }
-    .cart-item .qty-controls {
-      display: flex;
-      gap: 8px;
-    }
-    .qty-controls button {
-      padding: 6px 10px;
-      border: none;
-      background: #ddd;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 700;
-      transition: background 0.3s ease;
-    }
-    .qty-controls button:hover {
-      background: #bbb;
-    }
-    .cart-footer {
-      margin-top: 20px;
-    }
-    .put-order {
-      background: #2f9d58;
-      color: #fff;
-      border: none;
-      padding: 12px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-      width: 100%;
-      transition: background 0.3s ease;
-    }
-    .put-order:hover {
-      background: #248142;
-    }
-    </style>
+    .profile-menu .pm-item:hover { background:#f5f5f5; }
 
+    /* other existing styles */
+    .highlights { max-width:1500px; margin:0 auto 60px; padding:0 20px; }
+    .highlights h1 { text-align:center; font-weight:600; font-size:2.5rem; margin-bottom:40px; color:#222; }
+    .highlight-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:25px; }
+    .highlight { background:#fff; border-radius:12px; padding:20px; box-shadow:0 3px 10px rgba(0,0,0,0.06); display:flex; flex-direction:column; align-items:center; text-align:center; transition:transform .25s; }
+    .highlight:hover { transform:translateY(-6px); box-shadow:0 8px 20px rgba(0,0,0,0.12); }
+    .highlight h4 { font-weight:600; margin-bottom:12px; color:#563e83; }
+    .highlight img { border-radius:10px; width:180px; height:180px; object-fit:cover; margin-bottom:12px; }
+
+    .container { max-width:1500px; margin:0 auto 60px; padding:0 20px; }
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:25px; }
+    .product-card { background:#fff; padding:15px 15px 20px; border-radius:12px; box-shadow:0 3px 12px rgba(0,0,0,0.06); display:flex; flex-direction:column; align-items:center; }
+    .product-card img { width:100%; height:250px; object-fit:contain; border-radius:10px; margin-bottom:12px; }
+    .product-card h3 { font-weight:700; margin:5px 0; color:#563e83; font-size:1.1rem; }
+    .product-card p { color:#666; font-size:0.95rem; margin:0 0 8px 0; }
+    .product-card .price { font-weight:700; color:#333; margin-bottom:12px; }
+    .product-card input[type="number"] { width:70px; padding:6px 8px; border-radius:6px; border:1px solid #ccc; text-align:center; margin-bottom:10px; }
+    .product-card button { background:#504f6e; border:none; padding:10px 14px; border-radius:8px; color:#fff; font-weight:700; cursor:pointer; width:100%; }
+    .product-card button:hover { background:#5b59c2; }
+
+    .cart-sidebar { position:fixed; top:0; right:-420px; width:380px; height:100vh; background:#fff; box-shadow:-3px 0 20px rgba(0,0,0,0.15); transition:right .28s ease; padding:20px; overflow-y:auto; z-index:1050; display:flex; flex-direction:column; }
+    .cart-sidebar.open { right:0; }
+    .cart-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+    .cart-header h2 { font-weight:700; font-size:1.5rem; color:#301e5a; }
+    .close-btn { background:#ef5350; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-weight:600; }
+    #cartItemsContainer { flex-grow:1; overflow-y:auto; }
+    .empty { color:#888; text-align:center; padding:20px 0; font-style:italic; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px dashed #eee; font-size:0.95rem; }
+    .cart-item > .left { flex:1; }
+    .qty-controls { display:flex; gap:8px; align-items:center; }
+    .qty-controls button { padding:6px 10px; border:none; background:#ddd; border-radius:6px; cursor:pointer; font-weight:700; }
+    .cart-footer { margin-top:16px; }
+    .put-order { background:#2f9d58; color:#fff; border:none; padding:12px 14px; border-radius:8px; cursor:pointer; font-weight:700; width:100%; }
+    .clear-btn { background:#fff; border:1px solid #ef5350; color:#ef5350; padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:700; width:100%; }
+    .footer-actions { display:flex; gap:10px; }
+
+    @media (max-width:420px) {
+      .topbar { left: 8px; transform: none; right: 8px; width: auto; }
+      .nav-btn { width:44px; height:44px; }
+      .content-wrapper { padding-top: calc(var(--nav-h) + 36px); }
+    }
+  </style>
 </head>
 <body>
+  <!-- Icon-only navbar (fixed, follows scroll) -->
+  <nav class="topbar" role="navigation" aria-label="Primary">
+    <div class="nav-icons" role="menubar" aria-hidden="false">
+      <img src="assets/logo" width="50px">
+      <button class="nav-btn" data-target="scrollspyHeading1" id="nav-home" title="Home" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5V13H9v8H4a1 1 0 0 1-1-1z"/></svg>
+      </button>
 
-<nav id="navbar-example2" class="navbar bg-body-tertiary px-3 mb-1">
-  <img src="assets/logo.jpg" alt="" height="50px">
-  <ul class="nav nav-pills">
-        <li class="nav-item">
-      <a class="nav-link" href="index.html">Home</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" href="index.html #scrollspyHeading3 ">Products</a>
-    </li>
-        <li class="nav-item">
-      <a class="nav-link" href="index.html #scrollspyHeading2">Browse</a>
-    </li>
-    <li>
-      <a class="nav-link" href="signup.html">Sign up</a>
-    </li>
-    <li>
-      <a class="nav-link" href="login.html">Log in</a>
-    </li>
-  </ul>
-</nav>
+      <button class="nav-btn" data-target="scrollspyHeading3" id="nav-products" title="Products" aria-label="Products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+      </button>
 
-<div data-bs-spy="scroll" data-bs-target="#navbar-example2" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0">
-  <h4 id="scrollspyHeading1"></h4>
+      <button class="nav-btn" data-target="scrollspyHeading2" id="nav-browse" title="Browse" aria-label="Browse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
 
-<div class="about-section">
-  <img src="assets/Jeruk-Coklat-Durian.jpg" height="auto">
-  <div class="text">
-    <h2>About our product</h2>
-    <h4>
-      Thick, light, and sweet, coating the mouth with tender and bouncy texture. 
-      Each drop carries the essence of locally sourced ingredients, carefully 
-      selected, and packed with rich flavours. Made with love, crafted for joy. 
-      Every sip? Pure heaven.
-    </h4>
+      <button class="nav-btn" id="nav-cart" title="Cart" aria-label="Open cart" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+      </button>
+
+      <button class="nav-btn d-none" id="nav-profile" title="Profile" aria-label="Profile" onclick="openProfileMenu(event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="8" r="4"/></svg>
+      </button>
+
+      <button class="nav-btn" data-href="signup.html" id="nav-signup" title="Sign up" aria-label="Sign up" onclick="location.href='signup.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+      </button>
+
+      <button class="nav-btn" data-href="login.html" id="nav-login" title="Log in" aria-label="Log in" onclick="location.href='login.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17L15 12 10 7"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="content-wrapper">
+    <div data-bs-spy="scroll" data-bs-target="#navbar-example2" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0">
+
+      <!-- HERO / ABOUT full-width image -->
+      <section class="hero" role="region" aria-label="About / Hero">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="hero__content">
+          <div class="hero__text">
+            <h1>Fresh cow milk, luxurious yet affordable, for everyone</h1>
+            <p class="lead">
+              Thick, light, and sweet, each sip brings a bouncy, tender texture and a burst of locally sourced flavour.
+              Made with care for moments that matter. Every sip? Pure heaven, guaranteed! Try it today.
+            </p>
+            <div class="cta">
+              <button class="btn-cta" onclick="document.getElementById('scrollspyHeading3').scrollIntoView({behavior:'smooth', block:'start'})">Check out what's in stock</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <h4 id="scrollspyHeading1" style="display:none"></h4>
+      <h4 id="scrollspyHeading3" style="margin-top:6px;"></h4>
+<br><br>
+      <section class="highlights">
+        <h1>Our products</h1>
+        <div class="highlight-grid">
+          <div class="highlight">
+            <h4>Citrus Zest</h4>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9yz1d_OrZBKB6TIWRyUtCIPBIjgyDOpybxw&s" alt="Citrus">
+            <p>Bright, refreshing, and irresistibly smooth. Citrus Zest is the perfect fusion of creamy milk and zesty orange. Infused with chewy orange jelly — best enjoyed chilled.</p>
+          </div>
+          <div class="highlight">
+            <h4>Grapevine Jelly</h4>
+            <img src="https://png.pngtree.com/png-vector/20241225/ourmid/pngtree-delicious-black-grapes-png-image_14877346.png" alt="Grape">
+            <p>Smooth, elegant, and full of flavor. Grapevine Jelly combines the richness of grapes with creamy milk and chewy grape jelly.</p>
+          </div>
+          <div class="highlight">
+            <h4>Pink Velvet</h4>
+            <img src="https://www.producealacarte.com.au/wp-content/uploads/AdobeStock_190279606-600x462.jpg" alt="Pink Velvet">
+            <p>Sweet, playful, and velvety smooth. Pink Velvet blends ripe strawberries with silky milk and chewy strawberry jelly.</p>
+          </div>
+          <div class="highlight">
+            <h4>Cocoa Dream</h4>
+            <img src="https://img.freepik.com/premium-photo/dark-chocolate-bar-isolated-white-background_33736-3638.jpg" alt="Cocoa">
+            <p>Rich, creamy, and full of chocolatey goodness. Cocoa Dream blends fresh milk with chocolate and chewy chocolate jelly.</p>
+          </div>
+          <div class="highlight">
+            <h4>Mango Tango</h4>
+            <img src="https://png.pngtree.com/png-vector/20240125/ourmid/pngtree-sweet-mango-fruit-png-png-image_11495826.png" alt="Mango">
+            <p>Bright, fruity, and irresistibly smooth. Mango Tango mixes ripe mango with creamy milk and chewy mango jelly.</p>
+          </div>
+        </div>
+      </section>
+
+      <h4 id="scrollspyHeading2"></h4>
+      <h1 style="font-weight: 700;"><center>Our Flavors</center></h1><br>
+
+      <div class="container">
+        <div class="product-grid">
+          <div class="product-card" data-id="citrus" data-name="Citrus Zest" data-price="10000">
+            <img src="assets/Jeruk.png" alt="Citrus Zest">
+            <h3>Citrus Zest</h3>
+            <p>250 ml</p>
+            <p class="price">Rp10.000</p>
+            <div><input type="number" id="qty-citrus" value="1" min="1"></div>
+            <button onclick="addToCartFromCard('citrus')">Add to Cart</button>
+          </div>
+
+          <div class="product-card" data-id="grape" data-name="Grapevine Jelly" data-price="10000">
+            <img src="assets/Anggur.png" alt="Grapevine Jelly">
+            <h3>Grapevine Jelly</h3>
+            <p>250 ml</p>
+            <p class="price">Rp10.000</p>
+            <div><input type="number" id="qty-grape" value="1" min="1"></div>
+            <button onclick="addToCartFromCard('grape')">Add to Cart</button>
+          </div>
+
+          <div class="product-card" data-id="pink" data-name="Pink Velvet" data-price="10000">
+            <img src="assets/Stroberi.png" alt="Pink Velvet">
+            <h3>Pink Velvet</h3>
+            <p>250 ml</p>
+            <p class="price">Rp10.000</p>
+            <div><input type="number" id="qty-pink" value="1" min="1"></div>
+            <button onclick="addToCartFromCard('pink')">Add to Cart</button>
+          </div>
+
+          <div class="product-card" data-id="cocoa" data-name="Cocoa Dream" data-price="10000">
+            <img src="assets/Coklat.png" alt="Cocoa Dream">
+            <h3>Cocoa Dream</h3>
+            <p>250 ml</p>
+            <p class="price">Rp10.000</p>
+            <div><input type="number" id="qty-cocoa" value="1" min="1"></div>
+            <button onclick="addToCartFromCard('cocoa')">Add to Cart</button>
+          </div>
+
+          <div class="product-card" data-id="mango" data-name="Mango Tango" data-price="10000">
+            <img src="assets/Mangga.png" alt="Mango Tango">
+            <h3>Mango Tango</h3>
+            <p>250 ml</p>
+            <p class="price">Rp10.000</p>
+            <div><input type="number" id="qty-mango" value="1" min="1"></div>
+            <button onclick="addToCartFromCard('mango')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+        <div class="cart-header">
+          <h2>Your Cart</h2>
+          <div><button class="close-btn" onclick="closeCart()">Close</button></div>
+        </div>
+
+        <div id="cartItemsContainer">
+          <div class="empty" id="cartEmptyMsg">Your cart is empty</div>
+          <div id="cartItems"></div>
+        </div>
+
+        <div class="cart-footer">
+          <p style="margin-top:12px">Total: <strong>Rp<span id="cartTotal">0</span></strong></p>
+          <div class="footer-actions" style="margin-top:10px;">
+            <button class="clear-btn" onclick="clearCart()">Clear All</button>
+            <button class="put-order" onclick="putOrder()">Put Order →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile menu (hidden by default) -->
+      <div id="profileMenu" class="profile-menu" aria-hidden="true">
+        <div id="pmName" style="padding:6px 10px; color:#666; font-size:13px;">Account</div>
+        <div class="pm-item" onclick="goToAccount()">View account</div>
+        <div class="pm-item" onclick="logout()">Logout</div>
+      </div>
+
+    </div>
   </div>
-</div>
 
-  <h4 id="scrollspyHeading3"></h4>
-
-  <section class="highlights">
-    <h1>Our products</h2>
-    <div class="highlight-grid">
-      <div class="highlight">
-        <h4>Citrus Zest</h4>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9yz1d_OrZBKB6TIWRyUtCIPBIjgyDOpybxw&s" height="200px" alt="">
-        <h5>Bright, refreshing, and irresistibly smooth. Citrus Zest is the perfect fusion of creamy milk and zesty orange. Infused with delicious, chewy orange jelly, every sip bursts with a balance of sweetness and tanginess that will awaken your taste buds. Best enjoyed chilled, it’s a vibrant drink made to keep you feeling fresh, energized, and happy throughout the day.</p>
-      </div>
-      <div class="highlight">
-        <h4>Grapevine Jelly</h4>
-        <img src="https://png.pngtree.com/png-vector/20241225/ourmid/pngtree-delicious-black-grapes-png-image_14877346.png" height="200px">
-        <h5>Smooth, elegant, and full of flavor. Grapevine Jelly combines the richness of grapes with the creaminess of fresh milk. With the added texture of chewy grape jelly, this drink is both indulgent and refreshing, making it the perfect drink for any time of day. Serve it cold for the ultimate experience of fruity luxury in every sip.</p>
-      </div>
-      <div class="highlight">
-        <h4>Pink Velvet</h4>
-        <img src="https://www.producealacarte.com.au/wp-content/uploads/AdobeStock_190279606-600x462.jpg" height="200px" alt="">
-        <h5>Sweet, playful, and velvety smooth.  Pink Velvet blends the luscious flavor of ripe strawberries with silky, fresh milk. Enhanced with chewy strawberry jelly, it offers a fun texture and a delightful burst of fruity sweetness. Chill it, sip it, and enjoy a drink that’s as joyful and vibrant as it looks.</p>
-      </div>
-      <div class="highlight">
-        <h4>Cocoa Dream</h4>
-        <img src="https://img.freepik.com/premium-photo/dark-chocolate-bar-isolated-white-background_33736-3638.jpg" height="125px" alt="">
-        <h5>Rich, creamy, and full of chocolatey goodness. Cocoa Dream blends fresh milk with the sweetness of chocolate, chewy bite of chocolate jelly. It’s a comforting yet refreshing drink that can be enjoyed anytime whether you’re starting your day, taking a break, or simply craving something sweet. Best served chilled for the ultimate cocoa indulgence.</p>
-      </div>
-      <div class="highlight">
-        <h4>Mango Tango</h4>
-        <img src="https://png.pngtree.com/png-vector/20240125/ourmid/pngtree-sweet-mango-fruit-png-png-image_11495826.png" height="200px" alt="">
-        <h5>Bright, fruity, and irresistibly smooth. Mango Tango combines the natural sweetness of ripe mango with creamy milk, topped off with chewy mango jelly for an exciting twist. Every sip feels tropical, refreshing, and uplifting perfect for cooling down on a hot day or bringing a little sunshine to any moment. Serve it cold and let the flavor dance on your taste buds.</p>
-      </div>
-    </div>
-  </section>
-
-  <h4 id="scrollspyHeading2"></h4>
-<h1 style="text-align:center">Our Flavors</h1><br>
-  <div class="container">
-    <div class="product-grid">
-      <div class="product-card" data-id="citrus" data-name="Citrus Zest" data-price="10000">
-        <img src="assets/Jeruk.png" alt="Citrus Zest">
-        <h3>Citrus Zest</h3>
-       <p>250 ml</p>
-      <p class="price">Rp10.000</p>
-        <div>
-          <input type="number" id="qty-citrus" value="1" min="1">
-        </div>
-        <button onclick="addToCartFromCard('citrus')">Add to Cart</button>
-      </div>
-
-      <div class="product-card" data-id="grape" data-name="Grapevine Jelly" data-price="10000">
-        <img src="assets/Anggur.png" alt="Grapevine Jelly">
-        <h3>Grapevine Jelly</h3>
-          <p>250 ml</p>
-      <p class="price">Rp10.000</p>
-        <div>
-          <input type="number" id="qty-grape" value="1" min="1">
-        </div>
-        <button onclick="addToCartFromCard('grape')">Add to Cart</button>
-      </div>
-
-      <div class="product-card" data-id="pink" data-name="Pink Velvet" data-price="10000">
-        <img src="assets/Stroberi.png" alt="Pink Velvet">
-        <h3>Pink Velvet</h3>
-         <p>250 ml</p>
-      <p class="price">Rp10.000</p>
-        <div>
-          <input type="number" id="qty-pink" value="1" min="1">
-        </div>
-        <button onclick="addToCartFromCard('pink')">Add to Cart</button>
-      </div>
-
-      <div class="product-card" data-id="cocoa" data-name="Cocoa Dream" data-price="10000">
-        <img src="assets/Coklat.png" alt="Cocoa Dream">
-        <h3>Cocoa Dream</h3>
-          <p>250 ml</p>
-      <p class="price">Rp10.000</p>
-        <div>
-          <input type="number" id="qty-cocoa" value="1" min="1">
-        </div>
-        <button onclick="addToCartFromCard('cocoa')">Add to Cart</button>
-      </div>
-
-      <div class="product-card" data-id="mango" data-name="Mango Tango" data-price="10000">
-        <img src="assets/Mangga.png" alt="Mango Tango">
-      <h3>Mango Tango</h3>
-      <p>250 ml</p>
-      <p class="price">Rp10.000</p>
-        <div>
-          <input type="number" id="qty-mango" value="1" min="1">
-        </div>
-        <button onclick="addToCartFromCard('mango')">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="cartSidebar" class="cart-sidebar" aria-hidden="true">
-    <div class="cart-header">
-      <h2>Your Cart</h2>
-      <div>
-        <button class="close-btn" onclick="closeCart()">Close</button>
-      </div>
-    </div>
-
-    <div id="cartItemsContainer">
-      <div class="empty" id="cartEmptyMsg">Your cart is empty</div>
-      <div id="cartItems"></div>
-    </div>
-
-    <div class="cart-footer">
-      <p style="margin-top:12px">Total: <strong>Rp<span id="cartTotal">0</span></strong></p>
-      <button class="put-order" onclick="putOrder()">Put Order →</button>
-    </div>
-  </div>
-</div>
-
-<!-- Footer -->
-<footer style="background-color: #f2f2f2; text-align: center; padding: 20px 0; font-family: Arial, sans-serif; color: #555;">
-  <br><p>&copy; 2025 Larizzz. All rights reserved.</p>
-</footer>
-
-  
-  
+  <footer style="background-color:#f2f2f2; text-align:center; padding:20px 0; font-family:Arial, sans-serif; color:#555;"><br>
+    <p>&copy; 2025 Larizzz. All rights reserved.</p>
+  </footer>
 
 <script>
   const CART_KEY = 'milkCart';
-
   let cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
 
   function formatRp(num) {
@@ -499,10 +362,11 @@
 
   function addToCartFromCard(id) {
     const card = document.querySelector(`[data-id="${id}"]`);
+    if (!card) return;
     const name = card.getAttribute('data-name');
-    const price = parseInt(card.getAttribute('data-price'), 10);
+    const price = parseInt(card.getAttribute('data-price'), 10) || 0;
     const qtyInput = document.getElementById('qty-' + id);
-    let qty = parseInt(qtyInput.value, 10) || 1;
+    let qty = parseInt(qtyInput?.value, 10) || 1;
     if (qty < 1) qty = 1;
 
     const existing = cart.find(i => i.id === id);
@@ -537,16 +401,17 @@
       const node = document.createElement('div');
       node.className = 'cart-item';
       node.innerHTML = `
-        <div style="flex:1;">
+        <div class="left">
           <div style="font-weight:600">${item.product}</div>
           <div style="font-size:13px; color:#666">Rp${formatRp(item.price)} × ${item.qty}</div>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
+        <div style="display:flex; align-items:center; gap:8px;">
           <div class="qty-controls">
             <button onclick="changeQtyById('${item.id}', -1)">-</button>
-            <span style="display:inline-block; width:26px; text-align:center;">${item.qty}</span>
+            <span style="display:inline-block; width:28px; text-align:center;">${item.qty}</span>
             <button onclick="changeQtyById('${item.id}', 1)">+</button>
           </div>
+          <div style="min-width:70px; text-align:right; font-weight:700">Rp${formatRp(item.price * item.qty)}</div>
         </div>
       `;
       itemsDiv.appendChild(node);
@@ -559,6 +424,14 @@
     if (idx === -1) return;
     cart[idx].qty += delta;
     if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    saveCart();
+    updateCartUI();
+  }
+
+  function clearCart() {
+    if (!cart.length) return;
+    if (!confirm('Remove all items from the cart?')) return;
+    cart = [];
     saveCart();
     updateCartUI();
   }
@@ -577,12 +450,117 @@
       alert('Your cart is empty. Add some products first.');
       return;
     }
-    saveCart(); 
+    saveCart();
     window.location.href = 'form.html';
   }
 
-  
+  // --- auth UI helpers: show profile instead of signup/login when user present ---
+  function renderAuthState() {
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    const signup = document.getElementById('nav-signup');
+    const login = document.getElementById('nav-login');
+    const profile = document.getElementById('nav-profile');
+    const pmName = document.getElementById('pmName');
 
+    if (user) {
+      signup?.classList.add('d-none');
+      login?.classList.add('d-none');
+      profile?.classList.remove('d-none');
+      pmName.textContent = user.name ? `Hi, ${user.name}` : 'Account';
+      profile?.setAttribute('title', user.name || 'Profile');
+    } else {
+      signup?.classList.remove('d-none');
+      login?.classList.remove('d-none');
+      profile?.classList.add('d-none');
+      pmName.textContent = 'Account';
+    }
+  }
+
+  function openProfileMenu(e) {
+    e.stopPropagation();
+    const menu = document.getElementById('profileMenu');
+    menu.classList.toggle('show');
+    menu.setAttribute('aria-hidden', menu.classList.contains('show') ? 'false' : 'true');
+  }
+
+  // Close profile menu when clicking outside
+  document.addEventListener('click', (ev) => {
+    const menu = document.getElementById('profileMenu');
+    if (!menu) return;
+    if (!menu.contains(ev.target) && !document.getElementById('nav-profile')?.contains(ev.target)) {
+      menu.classList.remove('show');
+      menu.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  function logout() {
+    localStorage.removeItem('user');
+    renderAuthState();
+    document.getElementById('profileMenu')?.classList.remove('show');
+    alert('Logged out');
+  }
+
+  function goToAccount() {
+    window.location.href = 'profile.html';
+  }
+
+  // highlight nav icons based on section visibility
+  (function navObserver() {
+    const mapping = {
+      scrollspyHeading1: document.getElementById('nav-home'),
+      scrollspyHeading3: document.getElementById('nav-products'),
+      scrollspyHeading2: document.getElementById('nav-browse')
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const btn = mapping[id];
+        if (!btn) return;
+        if (entry.isIntersecting) {
+          Object.values(mapping).forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+      });
+    }, { root: null, rootMargin: '0px 0px -40% 0px', threshold: 0.15 });
+
+    Object.keys(mapping).forEach(key => {
+      const el = document.getElementById(key);
+      if (el) observer.observe(el);
+    });
+
+    Object.values(mapping).forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const targetId = btn.getAttribute('data-target');
+        if (!targetId) return;
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.querySelectorAll('.nav-btn[data-href]').forEach(b => {
+      b.addEventListener('click', () => {
+        const href = b.getAttribute('data-href');
+        if (href) window.location.href = href;
+      });
+    });
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          document.querySelector('.topbar')?.classList.toggle('scrolled', window.scrollY > 10);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  })();
+
+  // call on load
+  renderAuthState();
+  // initialize cart UI
+  updateCartUI();
 </script>
 </body>
 </html>
